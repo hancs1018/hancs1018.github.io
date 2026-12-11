@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛球小屋 · 喂养宠物</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="coin-symbol" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#f4c84f" stroke="#c08b22" stroke-width="2"/>
+        <circle cx="12" cy="12" r="6.8" fill="none" stroke="#dda92f" stroke-width="1.4"/>
+        <path d="M12 7.4l1.35 2.73 3.01.44-2.18 2.12.52 3-2.7-1.42-2.7 1.42.52-3-2.18-2.12 3.01-.44z" fill="#fff6d6"/>
+    </symbol>
+    <symbol id="bubbles-symbol" viewBox="0 0 24 24">
+        <circle cx="8.6" cy="14.4" r="5" fill="none" stroke="#79b4cc" stroke-width="1.8"/>
+        <circle cx="16.2" cy="7.8" r="3.3" fill="none" stroke="#79b4cc" stroke-width="1.7"/>
+        <circle cx="17.6" cy="14.2" r="2" fill="none" stroke="#79b4cc" stroke-width="1.5"/>
+        <circle cx="6.7" cy="12.3" r="1.3" fill="#bfe2f0"/>
+        <circle cx="15.2" cy="6.6" r=".9" fill="#bfe2f0"/>
+        <path d="M3.6 20.6l3.4-3.4" stroke="#c98a24" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+</svg>
+
+<header class="topbar">
+    <strong class="brand"><span class="brand-dot" aria-hidden="true"></span>毛球小屋</strong>
+    <div class="topbar-actions">
+        <span class="house-pill" title="我的小屋编号">🏠 <b id="house-code">------</b></span>
+        <div class="coins top-coins" title="金币"><svg class="coin-icon" aria-hidden="true"><use href="#coin-symbol"></use></svg><b id="coins">60</b></div>
+        <button class="top-link" id="open-bag">🎒 背包</button>
+        <button class="top-link" id="open-adopt">🐾 换宠物</button>
+        <button class="top-link" id="open-settings">⚙️ 设置</button>
+        <a href="../index.html">← 返回小窝</a>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="column">
+
+    <section class="stage-card" aria-label="毛球的房间">
+        <div class="room" aria-hidden="true">
+            <div class="window">
+                <span class="sun"></span>
+                <span class="stars"></span>
+                <span class="petals"></span>
+                <span class="hill hill-1"></span>
+                <span class="hill hill-2"></span>
+                <span class="cloud cloud-1"></span>
+                <span class="cloud cloud-2"></span>
+            </div>
+            <div class="frame frame-1"></div>
+            <div class="plant">
+                <span class="pot"></span>
+                <span class="leaf leaf-1"></span>
+                <span class="leaf leaf-2"></span>
+                <span class="leaf leaf-3"></span>
+            </div>
+            <div class="rug"></div>
+            <div class="ball"></div>
+        </div>
+
+        <div class="tank" aria-hidden="true">
+            <span class="tank-water"></span>
+            <span class="tank-sand"></span>
+            <span class="tank-plant p1"></span>
+            <span class="tank-plant p2"></span>
+            <span class="tank-bubble tb1"></span>
+            <span class="tank-bubble tb2"></span>
+            <span class="tank-bubble tb3"></span>
+            <span class="tank-gloss"></span>
+        </div>
+
+        <p class="bubble" id="speech" role="status" aria-live="polite">今天也要好好照顾我呀。</p>
+
+        <div class="pet" id="pet" aria-hidden="true">
+            <svg viewBox="0 0 260 260" role="img">
+                <g class="pet-core">
+                <ellipse class="pet-shadow" cx="130" cy="236" rx="66" ry="10" fill="#b99a72" opacity=".32"/>
+                <path class="tail" d="M184 198c27-1 41-20 34-38-5-15-23-17-29-3" fill="none" stroke="#edcda2" stroke-width="15" stroke-linecap="round"/>
+
+                <ellipse class="body" cx="130" cy="178" rx="64" ry="50" fill="#f6dbb4"/>
+                <ellipse class="belly" cx="130" cy="189" rx="40" ry="30" fill="#fff2df"/>
+                <ellipse class="paws" cx="98" cy="218" rx="21" ry="12" fill="#f2d3a8"/>
+                <ellipse class="paws" cx="162" cy="218" rx="21" ry="12" fill="#f2d3a8"/>
+
+                <g class="sp-cat">
+                    <path d="M82 84 L70 34 L112 60 Z" fill="#f6dbb4"/>
+                    <path d="M84 78 L77 48 L103 63 Z" fill="#efb6a2"/>
+                    <path d="M178 84 L190 34 L148 60 Z" fill="#f6dbb4"/>
+                    <path d="M176 78 L183 48 L157 63 Z" fill="#efb6a2"/>
+                </g>
+                <g class="sp-dog">
+                    <path d="M78 76c-24 4-30 34-16 56 8 12 22 8 24-6 2-18 4-36 4-44z" fill="#c99668"/>
+                    <path d="M182 76c24 4 30 34 16 56-8 12-22 8-24-6-2-18-4-36-4-44z" fill="#c99668"/>
+                </g>
+
+                <circle class="head" cx="130" cy="112" r="58" fill="#f6dbb4"/>
+
+                <g class="sp-cat" stroke="#d9b98f" stroke-width="2" stroke-linecap="round" opacity=".75">
+                    <path d="M62 116h20"/><path d="M64 127h18"/>
+                    <path d="M178 116h20"/><path d="M178 127h18"/>
+                </g>
+
+                <g class="eye-open">
+                    <ellipse cx="108" cy="110" rx="6.5" ry="8.5" fill="#4a3a2c"/>
+                    <circle cx="110.5" cy="106.5" r="2.2" fill="#fffdf7"/>
+                    <ellipse cx="152" cy="110" rx="6.5" ry="8.5" fill="#4a3a2c"/>
+                    <circle cx="154.5" cy="106.5" r="2.2" fill="#fffdf7"/>
+                </g>
+                <g class="eye-closed">
+                    <path d="M100 111q8 8 16 0" stroke="#4a3a2c" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                    <path d="M144 111q8 8 16 0" stroke="#4a3a2c" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                </g>
+
+                <g class="brow" stroke="#4a3a2c" stroke-width="3" stroke-linecap="round">
+                    <path d="M98 94l14 4"/>
+                    <path d="M162 94l-14 4"/>
+                </g>
+
+                <ellipse cx="91" cy="129" rx="9" ry="5" fill="#f2b8a4" opacity=".8"/>
+                <ellipse cx="169" cy="129" rx="9" ry="5" fill="#f2b8a4" opacity=".8"/>
+
+                <path class="mouth-happy cat-mouth" d="M122 130q4 6 8 0q4 6 8 0" stroke="#4a3a2c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                <path class="mouth-sad cat-mouth" d="M122 137q8 -7 16 0" stroke="#4a3a2c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+                <g class="sp-dog">
+                    <ellipse cx="130" cy="133" rx="24" ry="16" fill="#f9e6cd"/>
+                    <ellipse cx="130" cy="126" rx="8" ry="5.5" fill="#5b4636"/>
+                    <path d="M130 132v6" stroke="#5b4636" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M123 141q7 5 14 0" stroke="#5b4636" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                </g>
+
+                <g class="dirt">
+                    <ellipse cx="98" cy="178" rx="9" ry="6" fill="#b99a72" opacity=".6"/>
+                    <ellipse cx="158" cy="158" rx="7" ry="5" fill="#b99a72" opacity=".55"/>
+                    <ellipse cx="146" cy="200" rx="5" ry="4" fill="#b99a72" opacity=".5"/>
+                </g>
+
+                <g class="acc acc-scarf" transform="translate(0,-12)">
+                    <path d="M88 156q42 22 84 0l-4 16q-38 18-76 0z" fill="#d97757"/>
+                    <circle cx="130" cy="173" r="7" fill="#f0c96e"/>
+                    <path d="M96 168l-7 28 13-4 4-22z" fill="#c96446"/>
+                </g>
+
+                <g class="acc acc-hat">
+                    <path d="M92 58q38-34 76 0z" fill="#7f9e78"/>
+                    <rect x="89" y="53" width="82" height="14" rx="7" fill="#6f8f6b"/>
+                    <circle cx="130" cy="29" r="9" fill="#f0c96e"/>
+                </g>
+
+                <g class="acc acc-crown">
+                    <path d="M102 52l6-24 12 12 10-20 10 20 12-12 6 24z" fill="#f0c96e" stroke="#d9a643" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="130" cy="41" r="3" fill="#d97757"/>
+                </g>
+
+                </g>
+
+                <g class="fish-art sp-fish">
+                    <defs>
+                        <linearGradient id="fishBody" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffd45e"/>
+                            <stop offset=".52" stop-color="#f0b33a"/>
+                            <stop offset="1" stop-color="#fff2c9"/>
+                        </linearGradient>
+                        <linearGradient id="fishFin" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffe9a6"/>
+                            <stop offset="1" stop-color="#f0b33a"/>
+                        </linearGradient>
+                        <pattern id="fishScales" width="16" height="13" patternUnits="userSpaceOnUse">
+                            <path d="M0 13 Q8 3 16 13" fill="none" stroke="#d99a2b" stroke-width="1.1" opacity=".45"/>
+                        </pattern>
+                    </defs>
+
+                    <g class="fish-tail">
+                        <path d="M192 150 C208 130 228 112 248 104 C244 126 236 142 224 150 C236 158 244 174 248 196 C228 188 208 170 192 150 Z" fill="url(#fishFin)" stroke="#cf9126" stroke-width="1.6" opacity=".92"/>
+                        <path d="M198 150 L242 110 M198 150 L242 190 M198 150 L226 150" stroke="#cf9126" stroke-width="1.1" fill="none" opacity=".45"/>
+                    </g>
+
+                    <path d="M92 104 C104 76 136 70 162 88 C146 96 128 104 112 112 Z" fill="url(#fishFin)" stroke="#cf9126" stroke-width="1.5"/>
+                    <path d="M96 104 C110 88 132 82 150 92 M104 106 C118 94 134 90 146 96" stroke="#cf9126" stroke-width="1" fill="none" opacity=".4"/>
+
+                    <path d="M94 194 C90 210 98 220 112 220 C108 208 108 198 110 190 Z" fill="url(#fishFin)" stroke="#cf9126" stroke-width="1.4"/>
+                    <path d="M148 194 C156 214 172 222 190 214 C178 202 168 192 164 184 Z" fill="url(#fishFin)" stroke="#cf9126" stroke-width="1.4"/>
+
+                    <path d="M34 150 C40 116 72 98 112 98 C150 98 178 116 198 140 L198 160 C178 184 150 202 112 202 C72 202 40 184 34 150 Z" fill="url(#fishBody)" stroke="#c98a24" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M34 150 C40 116 72 98 112 98 C150 98 178 116 198 140 L198 160 C178 184 150 202 112 202 C72 202 40 184 34 150 Z" fill="url(#fishScales)"/>
+
+                    <path d="M74 120 C84 138 84 162 74 180" fill="none" stroke="#c98a24" stroke-width="2" opacity=".4"/>
+
+                    <g class="fish-pec">
+                        <path d="M82 148 C90 168 108 180 124 176 C116 160 102 146 82 148 Z" fill="url(#fishFin)" stroke="#cf9126" stroke-width="1.4" opacity=".9"/>
+                        <path d="M88 152 C98 162 108 168 118 170" stroke="#cf9126" stroke-width="1" fill="none" opacity=".5"/>
+                    </g>
+
+                    <path d="M52 128 C76 106 116 102 148 112" stroke="#fff8d9" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>
+
+                    <circle cx="62" cy="134" r="10" fill="#fffdf7" stroke="#c98a24" stroke-width="1.6"/>
+                    <circle cx="60" cy="134" r="5.4" fill="#3a2a1e"/>
+                    <circle cx="58.5" cy="132" r="1.9" fill="#fff"/>
+
+                    <path d="M34 150 q7 -4 12 0 q -5 5 -12 0" fill="#b87a1f" opacity=".8"/>
+                </g>
+
+                <g class="rabbit-art sp-rabbit">
+                    <ellipse class="pet-shadow" cx="130" cy="236" rx="54" ry="9" fill="#b99a72" opacity=".28"/>
+
+                    <g class="rabbit-ears">
+                        <path d="M109 92 C96 60 96 24 108 15 C121 6 128 44 128 82 Z" fill="#fffaf3" stroke="#d9c3ab" stroke-width="2.2"/>
+                        <path d="M112 84 C102 57 104 30 110 23 C117 17 120 46 121 80 Z" fill="#f6bcc2"/>
+                        <path d="M151 92 C164 60 164 24 152 15 C139 6 132 44 132 82 Z" fill="#fffaf3" stroke="#d9c3ab" stroke-width="2.2"/>
+                        <path d="M148 84 C158 57 156 30 150 23 C143 17 140 46 139 80 Z" fill="#f6bcc2"/>
+                    </g>
+
+                    <circle cx="181" cy="192" r="14" fill="#fffdf9" stroke="#e3d3bd" stroke-width="2"/>
+
+                    <ellipse cx="130" cy="190" rx="51" ry="46" fill="#fffaf3"/>
+                    <ellipse cx="130" cy="198" rx="33" ry="29" fill="#fffdf9"/>
+
+                    <ellipse cx="90" cy="182" rx="12" ry="17" fill="#fffaf3" stroke="#e3d3bd" stroke-width="1.6" transform="rotate(20 90 182)"/>
+                    <ellipse cx="170" cy="182" rx="12" ry="17" fill="#fffaf3" stroke="#e3d3bd" stroke-width="1.6" transform="rotate(-20 170 182)"/>
+
+                    <ellipse cx="103" cy="228" rx="20" ry="11" fill="#fffdf9" stroke="#e3d3bd" stroke-width="1.8"/>
+                    <ellipse cx="157" cy="228" rx="20" ry="11" fill="#fffdf9" stroke="#e3d3bd" stroke-width="1.8"/>
+                    <path d="M97 225v6M103 224v7M109 225v6M151 225v6M157 224v7M163 225v6" stroke="#e6d7c2" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <circle cx="130" cy="112" r="50" fill="#fffaf3"/>
+                    <ellipse cx="130" cy="129" rx="24" ry="18" fill="#fffdf9"/>
+
+                    <g class="rabbit-eyes-open">
+                        <ellipse cx="111" cy="108" rx="6" ry="7.6" fill="#3f3228"/>
+                        <circle cx="109.2" cy="105.2" r="2" fill="#fff"/>
+                        <ellipse cx="149" cy="108" rx="6" ry="7.6" fill="#3f3228"/>
+                        <circle cx="147.2" cy="105.2" r="2" fill="#fff"/>
+                    </g>
+                    <g class="rabbit-eyes-closed">
+                        <path d="M104 110q7 7 14 0" fill="none" stroke="#3f3228" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M142 110q7 7 14 0" fill="none" stroke="#3f3228" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+
+                    <ellipse cx="99" cy="123" rx="9" ry="5" fill="#f7bdc3" opacity=".8"/>
+                    <ellipse cx="161" cy="123" rx="9" ry="5" fill="#f7bdc3" opacity=".8"/>
+
+                    <path d="M127 120 Q130 117.5 133 120 Q130 123.5 127 120 Z" fill="#e79aa2"/>
+
+                    <g class="rabbit-mouth-happy">
+                        <path d="M130 123v4" stroke="#a9765f" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M130 127q-5 5-9 1M130 127q5 5 9 1" fill="none" stroke="#a9765f" stroke-width="2.2" stroke-linecap="round"/>
+                        <rect x="126.2" y="128.6" width="3.6" height="5" rx="1.2" fill="#fff" stroke="#e0cdb7" stroke-width=".7"/>
+                        <rect x="130.2" y="128.6" width="3.6" height="5" rx="1.2" fill="#fff" stroke="#e0cdb7" stroke-width=".7"/>
+                    </g>
+                    <g class="rabbit-mouth-sad">
+                        <path d="M130 123v4" stroke="#a9765f" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M121 133q9 -7 18 0" fill="none" stroke="#a9765f" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+
+                    <path d="M85 114 L71 110M86 122 L71 124M175 114 L189 110M174 122 L189 124" stroke="#ddcdb9" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+
+                <g class="zzz" fill="#8b8578" font-family="system-ui, sans-serif" font-weight="700">
+                    <text x="191" y="88" font-size="19">Z</text>
+                    <text x="204" y="69" font-size="14">Z</text>
+                    <text x="214" y="55" font-size="10">Z</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="pet-items" id="pet-items" aria-hidden="true"></div>
+        <div class="pet-treat" id="pet-treat" aria-hidden="true" hidden></div>
+
+        <div class="nameplate">
+            <div class="name-row">
+                <span class="species-avatar" id="species-avatar" aria-hidden="true">🐱</span>
+                <input id="pet-name" maxlength="8" value="毛球" aria-label="宠物名字" spellcheck="false" autocomplete="off">
+                <span class="level">Lv.<b id="level">1</b></span>
+            </div>
+            <div class="stage-title" id="stage-title">小毛球</div>
+            <div class="exp-bar"><span id="exp-fill"></span></div>
+            <div class="exp-text" id="exp-text">0 / 70 经验</div>
+        </div>
+    </section>
+
+        <section class="card food-card" aria-label="投喂">
+            <div class="card-head">
+                <h2>食盆</h2>
+                <span class="sub">点击投喂</span>
+            </div>
+            <div class="food-list" id="food-list"></div>
+        </section>
+
+        <section class="card log-card" aria-label="小屋日记">
+            <div class="card-head">
+                <h2>小屋日记</h2>
+                <button class="link-btn" id="reset">重新开始</button>
+            </div>
+            <div class="log" id="log" role="log" aria-live="polite"></div>
+            <p class="meta" id="meta"></p>
+        </section>
+
+    </div>
+
+    <div class="column">
+        <section class="card status-card" aria-label="宠物状态">
+            <div class="card-head">
+                <h2 id="status-title">毛球的状态</h2>
+                <span class="sub">实时状态</span>
+            </div>
+
+            <div class="stat" data-stat="satiety">
+                <div class="stat-label"><span>🍚 饱食度</span><b id="satiety-value">72</b></div>
+                <div class="bar"><span id="satiety-bar"></span></div>
+            </div>
+            <div class="stat" data-stat="mood">
+                <div class="stat-label"><span>💛 心情</span><b id="mood-value">78</b></div>
+                <div class="bar"><span id="mood-bar"></span></div>
+            </div>
+            <div class="stat" data-stat="clean">
+                <div class="stat-label"><span>💧 清洁</span><b id="clean-value">70</b></div>
+                <div class="bar"><span id="clean-bar"></span></div>
+            </div>
+            <div class="stat" data-stat="energy">
+                <div class="stat-label"><span>⚡ 精力</span><b id="energy-value">68</b></div>
+                <div class="bar"><span id="energy-bar"></span></div>
+            </div>
+
+            <p class="hint">状态会随时间自然下降，记得常来看看它。</p>
+        </section>
+
+        <section class="card action-card" aria-label="互动">
+            <h2>陪它做点什么</h2>
+            <div class="action-grid">
+                <button class="action" data-action="play" data-desc="心情 +14">
+                    <span class="ico" aria-hidden="true">🎾</span><b>陪它玩</b><small>心情 +14</small>
+                </button>
+                <button class="action" data-action="bath" data-desc="清洁 +38">
+                    <span class="ico" aria-hidden="true">🛁</span><b>洗个澡</b><small>清洁 +38</small>
+                </button>
+                <button class="action" data-action="walk" data-desc="赚点金币">
+                    <span class="ico" aria-hidden="true">🌿</span><b>散散步</b><small>赚点金币</small>
+                </button>
+                <button class="action" data-action="sleep" data-desc="恢复精力">
+                    <span class="ico" aria-hidden="true">🌙</span><b>哄它睡</b><small>恢复精力</small>
+                </button>
+            </div>
+        </section>
+
+        <section class="card daily-card" aria-label="每日任务">
+            <div class="card-head">
+                <h2>每日任务</h2>
+                <span class="sub" id="daily-sub">每天 0 点刷新</span>
+            </div>
+            <div class="daily-list" id="daily-list"></div>
+        </section>
+
+        <section class="card shop-card" aria-label="商店">
+            <div class="card-head">
+                <h2>小商店</h2>
+                <span class="sub">金币兑换</span>
+            </div>
+            <button class="shop-entry" id="open-shop">
+                <span aria-hidden="true">🛒</span>
+                <span><b>进入商店</b><small>食物、玩具、日用品、背景和地毯</small></span>
+            </button>
+        </section>
+    </div>
+
+</main>
+
+<div class="modal" id="bag-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+        <div class="modal-head">
+            <h2 id="bag-title">我的背包</h2>
+            <button class="icon-btn" data-close="bag" aria-label="关闭">✕</button>
+        </div>
+        <div class="shop-tabs" id="bag-tabs" role="tablist">
+            <button class="shop-tab active" data-bag="food" role="tab">食物</button>
+            <button class="shop-tab" data-bag="toy" role="tab">玩具</button>
+            <button class="shop-tab" data-bag="theme" role="tab">背景</button>
+            <button class="shop-tab" data-bag="rug" role="tab">地毯</button>
+            <button class="shop-tab" data-bag="care" role="tab">日用品</button>
+        </div>
+        <div class="bag-list" id="bag-list"></div>
+        <p class="modal-note">背包里的东西留给这间小屋，切换宠物也不会丢失。</p>
+    </div>
+</div>
+
+<div class="modal" id="adopt-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adopt-title">
+        <div class="modal-head">
+            <h2 id="adopt-title">选择你的宠物</h2>
+            <button class="icon-btn" data-close="adopt" aria-label="关闭">✕</button>
+        </div>
+        <p class="modal-hint">第一只宠物免费，之后领养新宠物需要 500 金币；已经拥有的宠物可以随时免费切换。金币、等级和物品都会保留。</p>
+        <div class="species-grid" id="species-grid"></div>
+        <p class="modal-note">换宠物后，之前那只会在小屋里等你回来。</p>
+        <p class="modal-msg" id="adopt-msg" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+            <button class="secondary-btn" data-close="adopt">再想想</button>
+            <button class="primary-btn" id="adopt-confirm" disabled>当前宠物</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="shop-modal" hidden>
+    <div class="modal-card shop-modal-card" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+        <div class="modal-head">
+            <h2 id="shop-title">小商店</h2>
+            <span class="modal-coins"><svg class="coin-icon" aria-hidden="true"><use href="#coin-symbol"></use></svg><b id="shop-coins">0</b></span>
+            <button class="icon-btn" data-close="shop" aria-label="关闭">✕</button>
+        </div>
+        <div class="shop-tabs" id="shop-tabs" role="tablist">
+            <button class="shop-tab active" data-tab="food" role="tab">食物</button>
+            <button class="shop-tab" data-tab="toy" role="tab">玩具</button>
+            <button class="shop-tab" data-tab="care" role="tab">日用品</button>
+            <button class="shop-tab" data-tab="theme" role="tab">背景</button>
+            <button class="shop-tab" data-tab="rug" role="tab">地毯</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+        <p class="modal-msg" id="shop-msg" role="status" aria-live="polite"></p>
+        <p class="modal-note">金币可以通过带宠物散步获得；主题每次使用有效期 14 天，到期后会自动换回朴素小屋，所有购买记录都会保存。</p>
+    </div>
+</div>
+
+<div class="modal" id="settings-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-head">
+            <h2 id="settings-title">设置</h2>
+            <button class="icon-btn" data-close="settings" aria-label="关闭">✕</button>
+        </div>
+        <div class="setting-row">
+            <span class="setting-info">
+                <b>退出本小屋</b>
+                <small>存档会保留，下次用编号和密码就能回到这里。</small>
+            </span>
+            <button class="setting-btn" id="setting-logout">退出</button>
+        </div>
+        <div class="setting-row">
+            <span class="setting-info">
+                <b>管理员奖励</b>
+                <small>输入管理员密码，可以领取金币、食物等奖励。</small>
+            </span>
+            <button class="setting-btn" id="setting-admin">领取</button>
+        </div>
+        <div class="setting-row danger-row">
+            <span class="setting-info">
+                <b>删除本小屋</b>
+                <small>宠物、金币、物品和日记会被永久删除，无法恢复。</small>
+            </span>
+            <button class="setting-btn danger" id="setting-delete">删除</button>
+        </div>
+        <p class="setting-warn" id="setting-warn" hidden>确认删除这间小屋吗？删除后所有记录都会消失，且无法找回。</p>
+        <div class="modal-actions" id="delete-actions" hidden>
+            <button class="secondary-btn" id="delete-cancel">取消</button>
+            <button class="primary-btn danger-btn" id="delete-confirm">确认删除</button>
+        </div>
+        <p class="modal-note">当前小屋 <b id="settings-name">毛球小屋</b> · 编号 <b id="settings-code">------</b></p>
+    </div>
+</div>
+
+<div class="modal" id="admin-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <div class="modal-head">
+            <h2 id="admin-title">管理员奖励</h2>
+            <button class="icon-btn" data-close="admin" aria-label="关闭">✕</button>
+        </div>
+        <p class="modal-hint">输入想要的金币数量，再输入管理员密码领取。</p>
+        <label class="reward-pass" for="admin-amount">
+            <span>金币数量</span>
+            <input id="admin-amount" type="number" min="1" max="99999" step="1" value="100" inputmode="numeric" placeholder="请输入数量">
+        </label>
+        <label class="reward-pass" for="admin-password">
+            <span>管理员密码</span>
+            <input id="admin-password" type="password" autocomplete="off" placeholder="请输入密码">
+        </label>
+        <p class="modal-msg" id="admin-msg" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+            <button class="secondary-btn" data-close="admin">取消</button>
+            <button class="primary-btn" id="admin-confirm">领取奖励</button>
+        </div>
+        <p class="modal-note">仅用于调试与内部测试，领取结果会记录在小屋日记里。</p>
+    </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛球小屋 · 登录</title>
+<style>
+    :root {
+        --ink: #3f3a33;
+        --muted: #8b8376;
+        --line: #eadfcd;
+        --paper: #fffdf7;
+        --accent: #d97757;
+        --accent-deep: #c05f42;
+        --accent-soft: #f8e6dc;
+        --green: #6f8f6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: radial-gradient(circle at 20% 10%, #fff3e3 0, #f3e6d3 50%, #e9d9c3 100%);
+    }
+    .login-shell {
+        width: min(430px, 100%);
+    }
+    .login-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 19px;
+        font-weight: 700;
+    }
+    .login-brand span {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(217, 119, 87, .14);
+    }
+    .login-intro {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+    .login-card {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: 0 28px 60px -34px rgba(92, 68, 42, .5);
+    }
+    .login-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding: 4px;
+        border-radius: 14px;
+        background: #f7efe2;
+    }
+    .login-tab {
+        flex: 1;
+        padding: 9px;
+        border: 0;
+        border-radius: 11px;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .login-tab.active {
+        background: #fffdf7;
+        color: var(--ink);
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(120, 95, 60, .1);
+    }
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+    .field span {
+        font-size: 12px;
+        color: var(--muted);
+    }
+    .field input {
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fffefb;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+    .field input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .login-btn {
+        width: 100%;
+        margin-top: 4px;
+        padding: 12px;
+        border: 0;
+        border-radius: 13px;
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .login-btn:hover { background: var(--accent-deep); }
+    .form-msg {
+        min-height: 18px;
+        margin: 2px 0 8px;
+        color: #b8574a;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+    .form-hint {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+    .form-hint.legacy {
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: #f2f7ee;
+        color: var(--green);
+    }
+    [hidden] { display: none !important; }
+    .created-panel { text-align: center; }
+    .created-panel p {
+        margin: 6px 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
+    .created-panel strong {
+        display: inline-block;
+        margin: 10px 0;
+        padding: 8px 18px;
+        border: 1px dashed #e0c3a3;
+        border-radius: 14px;
+        background: #fbf4e7;
+        color: var(--accent-deep);
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+    .login-back {
+        display: inline-block;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+    }
+    .login-back:hover { color: var(--accent-deep); }
+</style>
+</head>
+<body>
+
+<main class="login-shell">
+    <div class="login-brand"><span aria-hidden="true"></span>毛球小屋</div>
+    <p class="login-intro">每个小屋都有自己的名称和密码。输入正确后才能进去照顾你的宠物。</p>
+
+    <section class="login-card">
+        <div class="login-tabs" role="tablist">
+            <button type="button" class="login-tab active" data-mode="login" role="tab">进入小屋</button>
+            <button type="button" class="login-tab" data-mode="create" role="tab">创建小屋</button>
+        </div>
+
+        <form id="login-form" novalidate>
+            <label class="field">
+                <span>小屋名称</span>
+                <input id="login-name" maxlength="12" placeholder="创建时取的名字" autocomplete="off" required>
+            </label>
+            <label class="field">
+                <span>小屋密码</span>
+                <input id="login-password" type="password" maxlength="20" placeholder="输入密码" autocomplete="current-password" required>
+            </label>
+            <p class="form-hint legacy" id="migrated-hint" hidden></p>
+            <p class="form-msg" id="login-msg" role="status" aria-live="polite"></p>
+            <button type="submit" class="login-btn">进入我的小屋</button>
+        </form>
+
+        <form id="create-form" hidden novalidate>
+            <p class="form-hint">小屋编号会自动生成。创建后请记牢名称和密码，进入小屋时需要用到。</p>
+            <label class="field">
+                <span>小屋名称（最多 12 个字）</span>
+                <input id="create-name" maxlength="12" placeholder="比如：毛球小屋" autocomplete="off" required>
+            </label>
+            <label class="field">
+                <span>设置密码（至少 4 位）</span>
+                <input id="create-password" type="password" minlength="4" maxlength="20" placeholder="输入密码" autocomplete="new-password" required>
+            </label>
+            <label class="field">
+                <span>再输入一次密码</span>
+                <input id="create-password2" type="password" minlength="4" maxlength="20" placeholder="确认密码" autocomplete="new-password" required>
+            </label>
+            <p class="form-hint legacy" id="legacy-hint" hidden>检测到旧存档：创建后，原来的金币和宠物会一起搬进新小屋。</p>
+            <p class="form-msg" id="create-msg" role="status" aria-live="polite"></p>
+            <button type="submit" class="login-btn">创建新小屋</button>
+        </form>
+
+        <div class="created-panel" id="created-panel" hidden>
+            <p>小屋「<b id="new-house-name">毛球小屋</b>」创建成功，编号是</p>
+            <strong id="new-house-id">------</strong>
+            <p>请记下名称和密码，下次用它们进入小屋。</p>
+            <button type="button" class="login-btn" id="enter-new">进入我的小屋</button>
+        </div>
+    </section>
+
+    <a class="login-back" href="../index.html">← 返回作品列表</a>
+</main>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+    const tabs = Array.from(document.querySelectorAll('.login-tab'));
+    const loginForm = document.getElementById('login-form');
+    const createForm = document.getElementById('create-form');
+    const createdPanel = document.getElementById('created-panel');
+    const loginMsg = document.getElementById('login-msg');
+    const createMsg = document.getElementById('create-msg');
+    const legacyHint = document.getElementById('legacy-hint');
+    let newHouseId = '';
+
+    function setMode(mode) {
+        tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+        loginForm.hidden = mode !== 'login';
+        createForm.hidden = mode !== 'create';
+        createdPanel.hidden = true;
+        loginMsg.textContent = '';
+        createMsg.textContent = '';
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => setMode(tab.dataset.mode));
+    });
+
+    const migratedHint = document.getElementById('migrated-hint');
+    const migratedNames = PetAuth.migrateLegacyNames();
+    if (migratedNames.length) {
+        migratedHint.textContent = '旧小屋已自动命名为：' + migratedNames.join('、') + '，请用名称和密码登录。';
+        migratedHint.hidden = false;
+    }
+
+    if (PetAuth.hasLegacySave()) {
+        legacyHint.hidden = false;
+    }
+
+    loginForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('login-name').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!name) {
+            loginMsg.textContent = '请输入小屋名称。';
+            return;
+        }
+        const house = PetAuth.findHouseByName(name);
+        if (!house) {
+            loginMsg.textContent = '没有找到这个名称的小屋。';
+            return;
+        }
+        if (!PetAuth.verifyHouse(house.id, password)) {
+            loginMsg.textContent = '密码不对，再想想看。';
+            return;
+        }
+
+        PetAuth.setCurrentHouse(house.id);
+        location.href = 'index.html';
+    });
+
+    createForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('create-name').value.trim();
+        const password = document.getElementById('create-password').value;
+        const password2 = document.getElementById('create-password2').value;
+
+        if (!name) {
+            createMsg.textContent = '请给小屋取一个名称。';
+            return;
+        }
+        if (PetAuth.isNameTaken(name)) {
+            createMsg.textContent = '这个名称已经被别的小屋用了，换一个吧。';
+            return;
+        }
+        if (password.length < 4) {
+            createMsg.textContent = '密码至少需要 4 位。';
+            return;
+        }
+        if (password !== password2) {
+            createMsg.textContent = '两次输入的密码不一样。';
+            return;
+        }
+
+        newHouseId = PetAuth.createHouse(name, password);
+        document.getElementById('new-house-name').textContent = name;
+        document.getElementById('new-house-id').textContent = newHouseId;
+        createForm.hidden = true;
+        createdPanel.hidden = false;
+    });
+
+    document.getElementById('enter-new').addEventListener('click', () => {
+        if (!newHouseId) return;
+        PetAuth.setCurrentHouse(newHouseId);
+        location.href = 'index.html';
+    });
+})();
+</script>
+</body>
+</html>
